@@ -19,6 +19,24 @@ Get the latest installer from the [Releases page](https://github.com/himanshuSPa
 To make a new release, bump `version` in `src-tauri/tauri.conf.json`, then push a tag:
 `git tag v0.1.1 && git push origin v0.1.1` (or run the Build workflow from the Actions tab with a release tag). The build attaches the installers to the release.
 
+## Use it in the browser
+
+Lightpad also runs as a web page, with nothing to install:
+**https://himanshuspaul.github.io/Lightpad/** (published from `main` by `.github/workflows/pages.yml`).
+
+- **Files:** in Chrome or Edge, File > Open Folder opens a real folder on your computer, and
+  Lightpad saves straight back to it after the browser asks for your OK. Other browsers keep
+  files in the page's own storage, in a folder called *Browser files*. Open tabs and unsaved
+  text come back when you reopen the page.
+- **Terminal:** a web page can't start Command Prompt or PowerShell, so the browser version's
+  terminal is a small built-in shell for the open folder: `dir`, `cd`, `type`, `echo ... > file`,
+  `mkdir`, `del`, `copy`, `ren`, `open <file>` and `js <expression>`. Type `help` in it. To run
+  real programs (python, git, npm), use the desktop app.
+- **Differences:** deleting a file is permanent (no Recycle Bin), and the browser keeps
+  Ctrl+N, Ctrl+T and Ctrl+W for itself, so use the File menu for those.
+
+Run it locally with `npm run dev:web`, or build it into `dist-web/` with `npm run build:web`.
+
 ## Features
 
 - File explorer sidebar: open a folder, expand folders, click a file to open it (double-click to start typing in it).
@@ -92,6 +110,7 @@ installers on every push once the code is on GitHub.
 - `src/menu.js` – the menu bar
 - `src/terminal.js` – xterm.js terminal panel
 - `src/languages.js` – language list (CodeMirror language-data plus Windows batch files)
+- `web/` – the browser version's stand-ins for the desktop app's Rust side (files, dialogs, terminal shell); `vite.web.config.js` swaps them in
 - `src-tauri/src/lib.rs` – app setup and folder listing
 - `src-tauri/src/fsops.rs` – explorer file operations (never overwrite; delete goes to the Recycle Bin)
 - `src-tauri/src/files.rs` – reading and saving files (encodings, crash-safe saves, size limit)

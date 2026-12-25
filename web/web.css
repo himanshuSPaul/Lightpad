@@ -1,0 +1,44 @@
+/* Only in the browser version: dialogs and the "allow access again" bar. */
+.web-modal-back {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.35);
+}
+.web-modal {
+  width: min(440px, calc(100vw - 32px));
+  padding: 18px 20px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+}
+.web-modal h2 { margin: 0 0 8px; font-size: 15px; }
+.web-modal p { margin: 0 0 14px; white-space: pre-wrap; line-height: 1.45; }
+.web-modal input {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 6px 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.web-modal-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.web-modal button, .web-permission button { border-color: var(--border); padding: 5px 14px; }
+.web-modal button.primary, .web-permission button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.web-modal button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.web-permission {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: #fef3c7;
+  color: #1f2328;
+  border-bottom: 1px solid #f59e0b;
+}
+.web-permission span { flex: 1; }
